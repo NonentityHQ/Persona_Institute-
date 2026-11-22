@@ -1,0 +1,314 @@
+/* Faculties page. Everything is scoped under .fac so it cannot leak into other routes. */
+.fac {
+  --fac-ink: #0f1d4d;
+  --fac-blue: #2b3fd6;
+  --fac-violet: #6a3df0;
+  --fac-sky: #3aa0ff;
+  --fac-mist: #eef1ff;
+  font-family: var(--font-jakarta), system-ui, sans-serif;
+  color: var(--fac-ink);
+  background: linear-gradient(180deg, #e9edff 0%, #f1f3ff 38%, #f6f7ff 100%);
+  overflow-x: clip;
+}
+.fac * { box-sizing: border-box; }
+.fac-hand { font-family: var(--font-caveat), cursive; }
+
+/* Content stays visible without JS; JS only adds a one-shot class to trigger entrance motion. */
+.fac-hide { opacity: 1; }
+.fac-line { display: block; transform: none; }
+.fac-clip { overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+
+/* ---------- hero ---------- */
+.fac-hero { position: relative; isolation: isolate; }
+.fac-hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
+.fac-blob { position: absolute; border-radius: 50%; opacity: .7; will-change: transform; }
+.fac-blob-a { width: 520px; height: 520px; left: -140px; top: -120px; background: radial-gradient(circle, #b9c6ff, transparent 70%); }
+.fac-blob-b { width: 560px; height: 560px; right: -160px; top: 40px; background: radial-gradient(circle, #cdb8ff, transparent 70%); }
+.fac-blob-c { width: 420px; height: 420px; left: 38%; bottom: -160px; background: radial-gradient(circle, #a8dcff, transparent 70%); }
+.fac-dots {
+  position: absolute; inset: 0; opacity: .5;
+  background-image: radial-gradient(rgba(76, 96, 220, .18) 1px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 0%, transparent 65%);
+}
+.fac-wave { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 38%; z-index: -1; }
+
+.fac-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px 8px 12px; border-radius: 999px;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 6px 22px rgba(60, 80, 200, .12);
+  font-weight: 700; font-size: 14px; color: var(--fac-blue);
+}
+.fac-h1 { font-weight: 800; letter-spacing: -.035em; line-height: 1.04; font-size: clamp(2.1rem, 3.9vw, 3.45rem); }
+.fac-grad-text {
+  background: linear-gradient(95deg, #1f6bff 0%, #5b3df0 55%, #7c3aed 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+.fac-chip {
+  display: flex; align-items: center; gap: 9px; padding: 9px 14px 9px 10px; border-radius: 16px;
+  background: rgba(255, 255, 255, .88);
+  border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 8px 22px rgba(60, 80, 200, .1);
+  font-size: 12px; font-weight: 700; line-height: 1.15; color: var(--fac-ink);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.fac-chip:hover { transform: translateY(-3px); box-shadow: 0 14px 28px rgba(60, 80, 200, .18); }
+.fac-chip svg { color: var(--fac-violet); flex: none; }
+
+.fac-btn-primary {
+  position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 15px 28px; border-radius: 999px;
+  color: #fff; font-weight: 700; font-size: 16px; overflow: hidden;
+  background: linear-gradient(100deg, #1b3bd1, #4a3fe8 60%, #6a3df0);
+  box-shadow: 0 14px 30px rgba(52, 60, 220, .38), inset 0 1px 0 rgba(255, 255, 255, .35);
+}
+.fac-btn-primary::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: translateX(-160%) skewX(-20deg); animation: facSheen 3.8s ease-in-out infinite; will-change: transform;
+}
+@keyframes facSheen { 0%, 55% { transform: translateX(-160%) skewX(-20deg); } 100% { transform: translateX(380%) skewX(-20deg); } }
+.fac-play-ring {
+  position: relative; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255, 255, 255, .8); border: 2px solid #3b46d8; color: #3b46d8;
+}
+.fac-play-ring::before, .fac-play-ring::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid rgba(91, 61, 240, .5);
+  animation: facRipple 2.4s ease-out infinite;
+}
+.fac-play-ring::after { animation-delay: 1.2s; }
+@keyframes facRipple { from { transform: scale(1); opacity: .8; } to { transform: scale(1.75); opacity: 0; } }
+
+/* ---------- hero artwork ---------- */
+.fac-stage { position: relative; width: 100%; max-width: 540px; aspect-ratio: 1 / 1.02; margin-inline: auto; }
+.fac-aura-wrap { position: absolute; inset: 0; display: grid; place-items: center; margin-top: -8%; pointer-events: none; }
+.fac-aura {
+  width: 78%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(130, 120, 255, .55), rgba(120, 190, 255, .25) 45%, transparent 70%);
+}
+.fac-person {
+  position: absolute; left: 9%; bottom: 9%; width: 82%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 82%, transparent 100%);
+}
+.fac-ring { position: absolute; left: 50%; top: 66%; width: 128%; transform: translate(-50%, -50%) rotate(-11deg); pointer-events: none; }
+.fac-ring--back { z-index: 1; }
+.fac-ring--front { z-index: 3; }
+
+.fac-3d { position: absolute; z-index: 4; will-change: transform; }
+.fac-3d-body {
+  position: absolute; inset: 0; border-radius: 26%; transform-style: preserve-3d;
+  background: linear-gradient(150deg, #ffffff 0%, rgba(255, 255, 255, .72) 40%, rgba(214, 224, 255, .8) 100%);
+  border: 1px solid rgba(255, 255, 255, .95);
+  box-shadow:
+    0 2px 0 #fff inset, 0 -3px 6px rgba(120, 130, 220, .25) inset,
+    0 7px 0 rgba(150, 160, 235, .55),
+    0 22px 28px -6px rgba(60, 70, 210, .45), 0 34px 44px -14px rgba(60, 70, 210, .3);
+}
+.fac-3d-face {
+  position: absolute; inset: 11%; display: grid; place-items: center; border-radius: 22%; overflow: hidden; color: #fff;
+  box-shadow: 0 2px 0 rgba(255, 255, 255, .55) inset, 0 -8px 14px rgba(20, 20, 120, .35) inset, 0 5px 0 var(--edge), 0 9px 12px rgba(20, 20, 100, .35);
+}
+.fac-3d-face::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 52%; background: linear-gradient(180deg, rgba(255, 255, 255, .5), rgba(255, 255, 255, 0)); border-radius: 22% 22% 60% 60% / 22% 22% 30% 30%; }
+.fac-3d-face::after { content: ""; position: absolute; width: 60%; height: 60%; right: -18%; bottom: -22%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .35), transparent 65%); }
+.fac-3d-face svg { position: relative; z-index: 1; width: 66%; height: 66%; }
+.fac-3d--book { width: 21%; aspect-ratio: 1; right: 6%; top: 9%; }
+.fac-3d--book .fac-3d-face { --edge: #1f3ab8; background: linear-gradient(150deg, #8fc0ff 0%, #4a7bff 55%, #2c45e0 100%); }
+.fac-3d--play { width: 22%; aspect-ratio: 1.05; left: 8%; top: 28%; }
+.fac-3d--play .fac-3d-face { --edge: #8f0000; background: linear-gradient(150deg, #ffd0cc 0%, #ffffff 100%); }
+.fac-3d--play .fac-3d-face svg { width: 82%; height: 82%; filter: drop-shadow(0 4px 5px rgba(120, 0, 0, .35)); }
+.fac-3d--aa { width: 19%; aspect-ratio: 1; right: 0; top: 38%; }
+.fac-3d--aa .fac-3d-face { --edge: #4a1fb0; background: linear-gradient(150deg, #c8a8ff 0%, #8a52f2 55%, #6a2fd8 100%); }
+.fac-aa-text {
+  position: relative; z-index: 1; font-weight: 800; font-style: italic; font-size: clamp(22px, 2.8vw, 40px); letter-spacing: -.02em; color: #fff;
+  text-shadow: 0 1px 0 #e8dcff, 0 2px 0 #d3beff, 0 3px 0 #b99af5, 0 4px 0 #9d78e8, 0 5px 0 #8559d8, 0 9px 10px rgba(40, 10, 120, .55);
+}
+
+.fac-sign { position: absolute; left: 14%; top: 9%; z-index: 5; transform: rotate(-8deg); text-align: center; line-height: .95; }
+.fac-sign b { display: block; font-weight: 600; font-size: clamp(26px, 3.2vw, 40px); color: #2a2f8f; }
+.fac-sign span { display: block; font-size: clamp(20px, 2.4vw, 30px); color: #2a2f8f; }
+
+.fac-spark { position: absolute; z-index: 4; width: 14px; height: 14px; background: #fff; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); }
+
+/* ---------- stats bar ---------- */
+.fac-stats {
+  position: relative; z-index: 6; display: grid; grid-template-columns: repeat(4, 1fr); border-radius: 26px; padding: 20px 8px;
+  background: rgba(255, 255, 255, .86);
+  border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 24px 60px rgba(60, 80, 200, .16), inset 0 1px 0 #fff;
+}
+.fac-stat { display: flex; align-items: center; justify-content: center; gap: 14px; padding: 4px 12px; position: relative; }
+.fac-stat + .fac-stat::before { content: ""; position: absolute; left: 0; top: 12%; bottom: 12%; width: 1px; background: linear-gradient(transparent, rgba(60, 70, 160, .28), transparent); }
+.fac-stat-num { font-size: clamp(1.35rem, 2vw, 1.7rem); font-weight: 800; letter-spacing: -.02em; line-height: 1; }
+.fac-stat-label { margin-top: 4px; font-size: 13px; color: #44507f; font-weight: 500; }
+@media (max-width: 767px) {
+  .fac-stats { grid-template-columns: repeat(2, 1fr); row-gap: 18px; padding: 18px 6px; }
+  .fac-stat:nth-child(3)::before { display: none; }
+  .fac-stat { justify-content: flex-start; padding-left: 16px; }
+}
+
+/* ---------- section heading ---------- */
+.fac-kicker { display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 12px; font-weight: 800; letter-spacing: .28em; color: #1a2560; }
+.fac-kicker i { display: block; width: 56px; height: 1px; background: #1a2560; transform-origin: center; }
+.fac-h2 { font-weight: 800; letter-spacing: -.035em; line-height: 1.1; font-size: clamp(1.9rem, 3.6vw, 3rem); }
+
+/* ---------- faculty cards ---------- */
+.fac-track { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; align-items: center; }
+@media (max-width: 1023px) {
+  .fac-track {
+    display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding: 22px 20px 30px;
+    margin-inline: -20px; scrollbar-width: none;
+  }
+  .fac-track::-webkit-scrollbar { display: none; }
+  .fac-card-wrap { flex: 0 0 min(74vw, 300px); scroll-snap-align: center; }
+}
+.fac-card {
+  position: relative; border-radius: 28px; padding: 10px; cursor: pointer; outline: none;
+  background: rgba(255, 255, 255, .7);
+  border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 18px 44px rgba(60, 80, 200, .14);
+  transition: box-shadow .35s ease;
+}
+.fac-card:focus-visible { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--fac-blue); }
+.fac-card[data-active="true"] { box-shadow: 0 30px 70px rgba(70, 70, 240, .35); }
+.fac-card { isolation: isolate; overflow: hidden; }
+.fac-card[data-active="true"]::before {
+  content: ""; position: absolute; z-index: -2; left: 50%; top: 50%; width: 200%; aspect-ratio: 1; margin: -100% 0 0 -100%;
+  background: conic-gradient(#3aa0ff, #7c3aed, #ff7ad9, #3aa0ff); animation: facSpin 5s linear infinite; will-change: transform;
+}
+.fac-card[data-active="true"]::after { content: ""; position: absolute; z-index: -1; inset: 3px; border-radius: 25px; background: #f4f5ff; }
+@keyframes facSpin { to { transform: rotate(360deg); } }
+.fac-photo { position: relative; aspect-ratio: 3 / 4.1; border-radius: 20px; overflow: hidden; background: #dfe4ff; }
+.fac-photo img { transition: transform .8s cubic-bezier(.2, .7, .2, 1); }
+.fac-card:hover .fac-photo img { transform: scale(1.06); }
+.fac-name-bar {
+  position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 44px 14px 14px; color: #fff; font-weight: 700; font-size: 17px; line-height: 1.15;
+  background: linear-gradient(to top, rgba(20, 22, 60, .88), rgba(20, 22, 60, .5) 55%, transparent);
+}
+.fac-go { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 50%; background: #fff; color: var(--fac-ink); transition: transform .3s ease; }
+.fac-card:hover .fac-go { transform: translateX(3px) rotate(-45deg); }
+.fac-detail {
+  position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; padding: 18px 16px 16px; color: #fff;
+  background: linear-gradient(160deg, rgba(40, 45, 140, .78), rgba(20, 22, 70, .93) 60%);
+}
+.fac-tag { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; background: rgba(255, 255, 255, .18); border: 1px solid rgba(255, 255, 255, .3); }
+.fac-view {
+  display: flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; border-radius: 999px; font-weight: 700; font-size: 15px; color: #fff;
+  background: linear-gradient(100deg, #2f8cff, #3a6bff); box-shadow: 0 10px 24px rgba(47, 120, 255, .45);
+}
+.fac-arrow {
+  display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: rgba(255, 255, 255, .85);
+  border: 1px solid #fff; box-shadow: 0 10px 26px rgba(60, 80, 200, .18); color: var(--fac-ink);
+  transition: transform .25s ease, background .25s ease, color .25s ease;
+}
+.fac-arrow:hover { transform: scale(1.1); background: var(--fac-blue); color: #fff; }
+.fac-dot { height: 9px; border-radius: 999px; background: #bfc6f3; transition: width .35s ease, background .35s ease; }
+.fac-dot[data-on="true"] { width: 26px; background: linear-gradient(90deg, #5b3df0, #7c3aed); }
+.fac-dot[data-on="false"] { width: 9px; }
+
+/* ---------- action banner ---------- */
+.fac-banner {
+  position: relative; overflow: hidden; border-radius: 30px; color: #fff; isolation: isolate;
+  background: radial-gradient(120% 140% at 15% 0%, #1b4f8f 0%, #0c2a55 45%, #081a3a 100%);
+  box-shadow: 0 30px 70px rgba(10, 30, 90, .35);
+}
+.fac-banner::before {
+  content: ""; position: absolute; z-index: -1; inset: 0;
+  background:
+    radial-gradient(600px 300px at 55% 40%, rgba(58, 160, 255, .35), transparent 70%),
+    linear-gradient(115deg, transparent 52%, rgba(124, 58, 237, .45) 53%, transparent 62%);
+}
+.fac-swoosh { position: absolute; right: -4%; bottom: -10%; width: 46%; z-index: -1; opacity: .9; }
+.fac-demo-btn {
+  display: inline-flex; align-items: center; gap: 10px; padding: 11px 24px 11px 12px; border-radius: 999px; background: #fff; color: var(--fac-ink);
+  font-weight: 700; font-size: 15px; box-shadow: 0 12px 30px rgba(0, 0, 0, .25); transition: transform .25s ease;
+}
+.fac-demo-btn:hover { transform: translateY(-2px) scale(1.02); }
+.fac-demo-btn .ic { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #5b3df0, #3a6bff); color: #fff; }
+.fac-bigplay {
+  position: relative; display: grid; place-items: center; width: 84px; height: 84px; border-radius: 50%; color: #fff;
+  background: linear-gradient(145deg, #8a6bff, #4b3fe0); box-shadow: 0 16px 40px rgba(90, 70, 240, .55), inset 0 2px 0 rgba(255, 255, 255, .5);
+}
+.fac-bigplay::before, .fac-bigplay::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(160, 140, 255, .7); animation: facRipple 2.6s ease-out infinite; }
+.fac-bigplay::after { animation-delay: 1.3s; }
+.fac-check-row { display: flex; align-items: center; gap: 12px; font-size: clamp(20px, 2.2vw, 28px); }
+
+/* ---------- CTA strip ---------- */
+.fac-cta {
+  position: relative; overflow: hidden; border-radius: 30px; padding: 22px 34px;
+  background: rgba(255, 255, 255, .66); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 22px 56px rgba(60, 80, 200, .14);
+}
+.fac-btn-cta {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 17px 38px; border-radius: 999px; overflow: hidden;
+  color: #fff; font-weight: 800; font-size: 19px; white-space: nowrap;
+  background: linear-gradient(100deg, #5b3df0, #6d4cf5 55%, #8a5cf6);
+  box-shadow: 0 0 0 4px rgba(120, 140, 255, .35), 0 18px 38px rgba(91, 61, 240, .45), inset 0 1px 0 rgba(255, 255, 255, .45);
+}
+.fac-btn-cta::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .5), transparent);
+  transform: translateX(-160%) skewX(-20deg); animation: facSheen 3.4s ease-in-out infinite; will-change: transform;
+}
+
+/* ---------- pause everything that is off-screen ---------- */
+.fac [data-off="1"], .fac [data-off="1"] *, .fac [data-off="1"] *::before, .fac [data-off="1"] *::after { animation-play-state: paused !important; }
+
+/* ---------- video modal ---------- */
+.fac-modal { backdrop-filter: blur(6px); position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 20px; background: rgba(8, 14, 40, .72); }
+
+@media (prefers-reduced-motion: reduce) {
+  .fac-grad-text, .fac-btn-primary::after, .fac-btn-cta::after, .fac-play-ring::before, .fac-play-ring::after,
+  .fac-bigplay::before, .fac-bigplay::after, .fac-card[data-active="true"]::before { animation: none !important; }
+}
+
+
+/* Smooth, one-shot reveals. Use opacity/transform only; no JS timeline or scroll polling. */
+@keyframes facFadeUp { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+@keyframes facLineUp { from { opacity: 0; transform: translate3d(0, 72%, 0); } to { opacity: 1; transform: none; } }
+@keyframes facAuraPulse { 0%,100% { opacity: .62; transform: scale(.96); } 50% { opacity: .9; transform: scale(1.035); } }
+@keyframes facComet { to { stroke-dashoffset: -100; } }
+@keyframes facSoftFloat { 0%,100% { transform: translate3d(0,0,0); } 50% { transform: translate3d(0,-5px,0); } }
+.fac-hero-ready [data-pill] { animation: facFadeUp .42s ease-out both; }
+.fac-hero-ready .fac-h1 > .fac-clip:nth-child(1) .fac-line { animation: facLineUp .54s cubic-bezier(.22,.61,.36,1) .04s both; }
+.fac-hero-ready .fac-h1 > .fac-clip:nth-child(2) .fac-line { animation: facLineUp .54s cubic-bezier(.22,.61,.36,1) .11s both; }
+.fac-hero-ready .fac-h1 > .fac-clip:nth-child(3) .fac-line { animation: facLineUp .54s cubic-bezier(.22,.61,.36,1) .18s both; }
+.fac-hero-ready [data-fade] { animation: facFadeUp .48s ease-out .22s both; }
+.fac-hero-ready [data-person] { animation: facFadeUp .62s cubic-bezier(.22,.61,.36,1) .12s both; }
+.fac-hero-ready [data-aura] { animation: facFadeUp .65s ease-out .08s both; }
+.fac-hero-ready [data-sign] { animation: facFadeUp .5s ease-out .28s both; }
+.fac-hero-ready [data-stats] { animation: facFadeUp .48s ease-out .24s both; }
+.fac-hero-ready [data-comet] { animation: facComet 9s linear infinite; }
+.fac-section-visible .fac-kicker i { transform: scaleX(1); transition: transform .55s ease; }
+.fac-section-visible [data-hword] { animation: facFadeUp .42s ease-out both; }
+.fac-section-visible [data-hword]:nth-child(2n) { animation-delay: .045s; }
+.fac-section-visible [data-hsub] { animation: facFadeUp .48s ease-out .16s both; }
+.fac-banner-visible [data-bt] { animation: facLineUp .5s cubic-bezier(.22,.61,.36,1) both; }
+.fac-banner-visible [data-bt]:nth-child(2) { animation-delay: .09s; }
+.fac-banner-visible [data-bp], .fac-banner-visible [data-bbtn], .fac-banner-visible [data-bperson], .fac-banner-visible [data-bhand], .fac-banner-visible [data-box], .fac-banner-visible [data-word] { animation: facFadeUp .48s ease-out .12s both; }
+
+@media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+  .fac-aura { animation: facAuraPulse 7s ease-in-out infinite; }
+  .fac-hero-ready [data-spark] { animation: facSoftFloat 4.2s ease-in-out infinite; }
+  .fac-hero-ready [data-spark]:nth-of-type(even) { animation-delay: -2.1s; }
+  .fac-banner-visible [data-bplay] { animation: facSoftFloat 4.8s ease-in-out infinite; }
+}
+
+/* Mobile GPUs struggle with many simultaneous ripples, sheens and persistent layers. */
+@media (max-width: 767px), (pointer: coarse) {
+  .fac-blob { will-change: auto; opacity: .45; }
+  .fac-3d { will-change: auto; }
+  .fac-3d-body { box-shadow: 0 2px 0 #fff inset, 0 7px 0 rgba(150,160,235,.45), 0 12px 20px -8px rgba(60,70,210,.28); }
+  .fac-btn-primary::after, .fac-btn-cta::after,
+  .fac-play-ring::before, .fac-play-ring::after, .fac-bigplay::before, .fac-bigplay::after,
+  .fac-card[data-active="true"]::before { animation: none !important; }
+  .fac-modal { backdrop-filter: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fac-hero-ready [data-pill], .fac-hero-ready .fac-line, .fac-hero-ready [data-fade],
+  .fac-hero-ready [data-person], .fac-hero-ready [data-aura], .fac-hero-ready [data-sign],
+  .fac-hero-ready [data-stats], .fac-section-visible [data-hword], .fac-section-visible [data-hsub],
+  .fac-banner-visible [data-bt], .fac-banner-visible [data-bp], .fac-banner-visible [data-bbtn],
+  .fac-banner-visible [data-bperson], .fac-banner-visible [data-bhand], .fac-banner-visible [data-box],
+  .fac-banner-visible [data-word], .fac-aura, .fac-hero-ready [data-comet], .fac-hero-ready [data-spark],
+  .fac-banner-visible [data-bplay] { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .fac-kicker i { transition: none !important; transform: none !important; }
+}

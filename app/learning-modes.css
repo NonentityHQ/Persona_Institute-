@@ -1,0 +1,80 @@
+/* "Choose Your Learning Mode" section (home). Scoped under .lm. Compositor-friendly: no blur filters. */
+.lm { --lm-ink: #0f2a63; --lm-red: #e8143c; position: relative; isolation: isolate; color: var(--lm-ink); }
+.lm-pill { display: inline-flex; align-items: center; gap: 10px; padding: 9px 22px; border-radius: 999px; font-weight: 800; font-size: 14px; color: var(--lm-red); background: #ffe3ea; box-shadow: 0 8px 22px rgba(232, 20, 60, .1); }
+.lm-line { display: none; height: 1px; width: min(18vw, 220px); background: linear-gradient(90deg, transparent, #f1b9c6); }
+.lm-line--r { background: linear-gradient(270deg, transparent, #f1b9c6); }
+@media (min-width: 768px) { .lm-line { display: block; } }
+.lm-title { font-weight: 900; letter-spacing: -.04em; line-height: 1.05; font-size: clamp(1.9rem, 3.5vw, 2.9rem); }
+.lm-red { background: linear-gradient(95deg, #ff1f45, #d80f3a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.lm-card { position: relative; overflow: hidden; border-radius: 30px; padding: 22px; border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 22px 54px rgba(60, 60, 130, .13); }
+.lm-card--online { background: linear-gradient(135deg, #fff6fa 0%, #ffe7f1 52%, #ffeef4 100%); }
+.lm-card--offline { background: linear-gradient(135deg, #f1f6ff 0%, #e5eeff 55%, #eef3ff 100%); }
+@media (min-width: 640px) { .lm-card { padding: 24px 28px; } }
+.lm-tag { display: inline-flex; align-items: center; gap: 8px; padding: 7px 15px; border-radius: 999px; background: #fff; font-weight: 800; font-size: 13px; color: var(--lm-red); box-shadow: 0 6px 16px rgba(60, 60, 130, .1); }
+.lm-h3 { margin-top: 12px; font-weight: 900; letter-spacing: -.035em; line-height: 1.05; font-size: clamp(1.7rem, 2.6vw, 2.25rem); }
+.lm-desc { margin-top: 8px; max-width: 30rem; font-size: 14.5px; line-height: 1.5; color: #26376b; }
+.lm-list { display: grid; gap: 9px; }
+.lm-li { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 14px; line-height: 1.25; }
+.lm-ico { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 12px; background: #fff; box-shadow: 0 6px 16px rgba(60, 60, 130, .1); }
+/* The split grows to fill the card, so the photo uses all the free space (no dead area under it). */
+.lm-split { margin-top: 14px; display: grid; gap: 14px; align-items: stretch; flex: 1 1 auto; }
+@media (min-width: 560px) { .lm-split { grid-template-columns: minmax(0, 1fr) minmax(0, 46%); gap: 18px; } }
+.lm-left { display: flex; flex-direction: column; justify-content: center; gap: 14px; min-width: 0; }
+.lm-fig { position: relative; width: 100%; min-width: 0; }
+@media (min-width: 560px) { .lm-fig { height: 100%; } }
+.lm-addr { display: flex; align-items: flex-start; gap: 8px; font-size: 12.5px; line-height: 1.4; color: #3b4d7d; }
+.lm-addr svg { flex: none; margin-top: 2px; color: var(--lm-red); }
+.lm-addr:hover b { text-decoration: underline; }
+
+.lm-actions { margin-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+@media (min-width: 560px) { .lm-actions { flex-direction: row; flex-wrap: wrap; } }
+.lm-frame { position: relative; aspect-ratio: 16 / 11; overflow: hidden; border-radius: 20px; border: 4px solid #fff; background: #fff; box-shadow: 0 16px 34px rgba(40, 60, 140, .22); }
+.lm-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.lm-img--online { object-position: 50% 30%; }
+.lm-img--offline { object-position: 50% 45%; }
+/* keep the photo clear of the round "or" badge that sits between the two cards */
+@media (min-width: 1024px) { .lm-card--online .lm-split { padding-right: 16px; } .lm-card--offline .lm-left { padding-left: 14px; } }
+@media (min-width: 560px) { .lm-frame { aspect-ratio: auto; height: 100%; min-height: 270px; } }
+
+.lm-btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 20px; border-radius: 14px; font-weight: 800; font-size: 14.5px; color: #fff; position: relative; overflow: hidden; transition: transform .25s ease, box-shadow .25s ease; }
+.lm-btn:hover { transform: translateY(-3px); }
+.lm-btn:focus-visible { outline: 3px solid #1d4ed8; outline-offset: 3px; }
+.lm-btn--red { background: linear-gradient(100deg, #f01644, #d70f3a); box-shadow: 0 14px 28px rgba(232, 20, 60, .32); }
+.lm-btn--navy { background: linear-gradient(100deg, #12306f, #0b2152); box-shadow: 0 14px 28px rgba(15, 42, 99, .32); }
+.lm-btn--white { background: #fff; color: var(--lm-ink); box-shadow: 0 10px 24px rgba(60, 60, 130, .14); }
+.lm-btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 38%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .38), transparent); transform: translateX(-170%) skewX(-20deg); animation: lmSheen 4.2s ease-in-out infinite; }
+.lm-btn--white::after { display: none; }
+@keyframes lmSheen { 0%, 60% { transform: translateX(-170%) skewX(-20deg); } 100% { transform: translateX(400%) skewX(-20deg); } }
+
+.lm-or { display: grid; place-items: center; width: 66px; height: 66px; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #ff4d6d, #d80f3a); color: #fff; font-weight: 900; font-size: 24px; border: 5px solid #fff; box-shadow: 0 14px 30px rgba(232, 20, 60, .4); position: relative; }
+.lm-or::before { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid rgba(232, 20, 60, .45); animation: lmPing 2.4s ease-out infinite; }
+@keyframes lmPing { from { transform: scale(1); opacity: .9; } to { transform: scale(1.6); opacity: 0; } }
+
+
+.lm-strip { position: relative; overflow: hidden; border-radius: 26px; padding: 16px 24px; background: linear-gradient(100deg, #fff3f7, #ffe9f0 55%, #fff1f5); border: 1px solid rgba(255, 255, 255, .95); box-shadow: 0 20px 48px rgba(60, 60, 130, .11); }
+.lm-step { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; font-weight: 700; font-size: 14px; line-height: 1.25; padding: 0 14px; }
+.lm-step + .lm-step { border-left: 1px solid #f0c4d0; }
+
+/* ---------- demo form modal ---------- */
+.lm-modal { position: fixed; inset: 0; z-index: 400; display: grid; place-items: center; padding: 14px; background: rgba(10, 18, 48, .66); overflow-y: auto; }
+.lm-sheet { width: 100%; max-width: 640px; max-height: calc(100dvh - 28px); overflow-y: auto; border-radius: 28px; background: #fff; box-shadow: 0 40px 90px rgba(10, 20, 60, .45); }
+.lm-field { display: block; font-size: 13px; font-weight: 800; color: var(--lm-ink); }
+.lm-input { margin-top: 7px; display: flex; align-items: center; gap: 10px; border-radius: 14px; border: 1.5px solid #dbe3f4; padding: 0 14px; background: #fff; transition: border-color .2s, box-shadow .2s; }
+.lm-input:focus-within { border-color: #e8143c; box-shadow: 0 0 0 4px rgba(232, 20, 60, .12); }
+.lm-input[data-bad="true"] { border-color: #e8143c; }
+.lm-input input, .lm-input select, .lm-input textarea { width: 100%; min-width: 0; background: transparent; padding: 13px 0; font-size: 15px; font-weight: 500; outline: none; color: #14234f; }
+.lm-input svg { flex: none; color: #4a63a8; }
+.lm-err { margin-top: 5px; font-size: 12.5px; font-weight: 600; color: #d80f3a; }
+
+@media (max-width: 767px) {
+  .lm-card { border-radius: 26px; padding: 22px 18px; }
+  .lm-btn { width: 100%; padding: 15px 18px; font-size: 16px; white-space: normal; text-align: center; line-height: 1.2; }
+  .lm-strip { padding: 20px 16px; }
+  .lm-step { padding: 0 8px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .lm-btn::after, .lm-or::before { animation: none !important; } }
+
+@media (max-width: 767px), (pointer: coarse) {
+  .lm-btn::after, .lm-or::before { animation: none !important; }
+}

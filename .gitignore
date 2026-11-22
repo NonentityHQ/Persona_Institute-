@@ -1,0 +1,14 @@
+node_modules/
+.zip
+.next/
+out/
+.env
+.env.*
+!.env.example
+.vercel/
+coverage/
+*.tsbuildinfo
+.DS_Store
+Thumbs.db
+components.zip
+lib.zip

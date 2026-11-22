@@ -1,0 +1,26 @@
+/* Bounded, one-shot reveal motion. Never animate layout properties. */
+.pm-hide { opacity: 0 !important; transform: translate3d(0, 18px, 0) scale(.99); }
+.pm-hide.pm-zoom { transform: translate3d(0, 10px, 0) scale(.985); }
+.pm-hide.pm-in {
+  opacity: 1 !important;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity .48s cubic-bezier(.22,.61,.36,1) var(--pm-d,0ms),
+              transform .48s cubic-bezier(.22,.61,.36,1) var(--pm-d,0ms) !important;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .pm-card:not(.pm-hide) { transition: transform .25s ease, box-shadow .25s ease, border-color .2s ease !important; }
+  .pm-card:not(.pm-hide):hover { transform: translate3d(0,-4px,0); box-shadow: 0 18px 34px -18px rgba(12,46,99,.24); }
+}
+
+button:not(:disabled):active { transform: scale(.985); transition: transform .1s ease; }
+
+@media (max-width: 767px), (pointer:coarse) {
+  .pm-hide { transform: translate3d(0, 10px, 0); }
+  .pm-hide.pm-zoom { transform: translate3d(0, 6px, 0); }
+  .pm-hide.pm-in { transition-duration: .34s !important; }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .pm-hide,.pm-hide.pm-in { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
